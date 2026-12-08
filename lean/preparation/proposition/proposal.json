@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each finite dimension $d$, let $H$ and $K$ be Hermitian complex $d×d$ matrices.",
+      "id": "hermitian-inputs",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be the set of ordered words with six first letters and four second letters. Evaluate each word by replacing its first letter type by $e^H$ and its second letter type by $e^K$ and multiplying in order.",
+      "id": "ordered-words",
+      "lean_fragment": "((words 6 4).map (fun w => Matrix.trace (evalWord A B w))).sum / 210",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\exp(6H+4K)\\le \\frac1{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr} w(e^H,e^K)",
+      "id": "lower-inequality",
+      "lean_fragment": "    (Matrix.trace (NormedSpace.exp ((6 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      (meanTrace (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-450ec49e818397213f30aafa7e2d765b16557c59",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses the all-finite-dimensional (6,4) instance of Hägele's lower bound using the matrix exponential, the ordinary trace and an explicit enumeration of all words.",
+      "credit": "Daniel Hägele proposed the general refinement recorded as Open Quantum Problems Problem 40. This target specializes equation (1) of arXiv:2611.00129v1. Theorem 1 proves the instance through dimension two. The fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c supplies the PSD product comparison and the exponential comparison.",
+      "motivation": "The lower bound compares an average of noncommuting exponential products with the trace of one exponential of a weighted sum. At bidegree (6,4) the average must account for all 210 ordered products.",
+      "statement": "For each finite dimension $d$, let $H$ and $K$ be Hermitian complex $d×d$ matrices. Let $\\\\mathcal W_{6,4}$ be the set of ordered words with six first letters and four second letters. Evaluate each word by replacing its first letter type by $e^H$ and its second letter type by $e^K$ and multiplying in order. Does the following inequality hold for every such pair?\n\n$$\n\\operatorname{Tr}\\exp(6H+4K)\\le \\frac1{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr} w(e^H,e^K)\n$$",
+      "title": "Hägele’s refined Bessis–Moussa–Villani lower bound at (6,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "题目用矩阵指数、通常矩阵迹和显式字枚举表达 Hägele 精化下界在任意有限维的 (6,4) 特例。",
+      "credit": "Daniel Hägele 提出 Open Quantum Problems 第 40 题所载的一般精化。此题取 arXiv:2611.00129v1 式 (1) 左侧不等式的 (6,4) 特例。原文定理 1 在该参数下证明到二维。固定上游 trureturing 提交 5946c2135a8058501e3e5253290a7f766ae1443c 分别给出半正定乘积界与指数界。",
+      "motivation": "该下界比较两个矩阵指数的有序乘积平均迹与加权和的指数迹。在 (6,4) 时，平均需计入全部 210 个有序字。",
+      "statement": "对任意有限维数 $d$，设 $H,K$ 为复 Hermitian（厄米）$d×d$ 矩阵。令 $\\\\mathcal W_{6,4}$ 为含六个第一类字母和四个第二类字母的所有有序字的集合。将两类字母分别替换为 $e^H$ 和 $e^K$ 后按书写次序相乘。以下不等式是否对每一对这样的矩阵成立？\n\n$$\n\\operatorname{Tr}\\exp(6H+4K)\\le \\frac1{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr} w(e^H,e^K)\n$$",
+      "title": "Hägele 精化 Bessis–Moussa–Villani 下界的任意有限维 (6,4) 情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions",
+  "review_scope": {
+    "boundary_cases": "At d = 0 every ordinary matrix trace is an empty sum and both sides are zero. This also covers the convention that finite size starts at one, since adjoining the empty case adds an equality.",
+    "correspondence": {
+      "conclusion": "The trace of exp(6H+4K) is bounded above by the mean trace of the 210 ordered words in exp H and exp K. The inequality is oriented from the exponential trace to the word average.",
+      "correspondence": "The left trace is real because exp(6H+4K) is Hermitian. Conjugating a word trace gives the trace of its reversal because both letters are Hermitian. Reversal permutes the full list, so the complex average is real and the real-part comparison expresses the same bound.",
+      "definitions": "The recursion partitions words by their first letter, with the empty word at (0,0) and the unique residual word if either count is zero. The two first-letter classes are disjoint, so the enumeration contains every ordered word exactly once. The binomial count is 210. The true and false branches multiply exp H and exp K on the left of the recursively evaluated suffix, respectively. The empty product is the identity. The traces are ordinary matrix traces and the complex sum is divided by 210.",
+      "hypotheses": "For each natural number d, H and K are arbitrary complex square matrices on Fin d with H.IsHermitian and K.IsHermitian. Enumerating any finite index set gives this presentation and preserves the trace and matrix exponential.",
+      "reviewer": "site-review-Ea9l2SKzr_MuFlt3O0nrpg8RF3eUHzqQmecpv1okFD8",
+      "scope": "Theorem 1 covers (6,4) only for d ≤ 2. Here the smaller count is 4 and the total length is 10. Section 7(iii) lists (3,3) and (4,3) for d ≥ 4 and (4,4), (5,3), (3,5) as the first uncovered sizes in dimension three. Credit for (6,4) comes from specialization of the general conjecture. OQP Problem 40 credits Daniel Hägele for the general refinement.",
+      "source_statement": "The proposition is the all-finite-dimensional specialization L_(6,4) of the lower inequality in equation (1), §1, p. 2, of Daniel Hägele's arXiv:2611.00129v1."
+    },
+    "dependencies": "The target uses Mathlib's matrix exponential, matrix trace and Hermitian predicate plus the explicit list recursion. Hägele's Lemma 2 combines Araki–Lieb–Thirring with Lie–Trotter to infer the exponential lower bound from the positive semidefinite product comparison. Fixed trureturing proofs are attributed separately.",
+    "domains": "For each natural number d, H and K are arbitrary complex square matrices on Fin d with H.IsHermitian and K.IsHermitian. Enumerating any finite index set gives this presentation and preserves the trace and matrix exponential.",
+    "nonvacuity": "For d = 1 and H = K = 0, both traces after averaging equal 1. More generally any commuting Hermitian pair gives equality. The Lean hypotheses allow arbitrary noncommuting pairs as well.",
+    "preparer": "site-publication-450ec49e818397213f30aafa7e2d765b16557c59",
+    "reviewer": "site-review-Ea9l2SKzr_MuFlt3O0nrpg8RF3eUHzqQmecpv1okFD8",
+    "source_sha256": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9",
+    "target_digest": "5bdd6e77b987e79519426564480fdae54b96fc76c55143731bb6cbcd1fc234dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, Eq. (1) and (Lₙ,ₘ), p. 2, specialized to (n,m)=(6,4) in all finite dimensions. Theorem 1 (p. 2) gives the proved range. Lemma 2 (p. 3) gives the product-to-exponential implication. See also §7(iii), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proposed the refinement recorded as Open Quantum Problems Problem 40 (communicated by R. F. Werner). His arXiv v1 proves the lower bound at (6,4) through dimension two. The fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c records both the stronger PSD product bound and the exponential bound in RefinedBMV67.",
+    "revision": "450ec49e818397213f30aafa7e2d765b16557c59",
+    "sha256": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9"
+  },
+  "source_digest": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9",
+  "sources": {
+    "README.md": {
+      "sha256": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\n\n/- Word enumeration and evaluation adapted from trureturing (Apache-2.0),\n   D5/S3/Quantum/Analysis/RefinedBMVWords.lean at\n   5946c2135a8058501e3e5253290a7f766ae1443c. -/\n\n/-- Enumerate each ordered word with the specified letter counts. -/\ndef Hagele64.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++ (words (a + 1) b).map (false :: ·)\n\n/-- Multiply in the listed order, with true denoting the first matrix. -/\nnoncomputable def Hagele64.evalWord {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w\n\n/-- Average the ordinary traces of the 210 words with six first and four second letters. -/\nnoncomputable def Hagele64.meanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℂ :=\n  ((words 6 4).map (fun w => Matrix.trace (evalWord A B w))).sum / 210\n\n/-- The left inequality in Hägele's equation (1) at (6,4), for every finite size. -/\ndef Hagele64.Goal : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((6 : ℝ) • H + (4 : ℝ) • K))).re ≤\n      (meanTrace (NormedSpace.exp H) (NormedSpace.exp K)).re\n\ndef wishpool_target_prop : Prop := Hagele64.Goal\n",
+    "state": "preparing",
+    "target_digest": "5bdd6e77b987e79519426564480fdae54b96fc76c55143731bb6cbcd1fc234dc"
+  },
+  "target_id": "proposition"
+}
