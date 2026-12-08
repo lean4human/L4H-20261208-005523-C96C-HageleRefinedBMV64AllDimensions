@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each finite dimension $d$, let $H$ and $K$ be Hermitian complex $d×d$ matrices. Let $\\\\mathcal W_{6,4}$ be the set of ordered words with six first letters and four second letters. Evaluate each word by replacing its first letter type by $e^H$ and its second letter type by $e^K$ and multiplying in order. Does the following inequality hold for every such pair?\n\n$$\n\\operatorname{Tr}\\exp(6H+4K)\\le \\frac1{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr} w(e^H,e^K)\n$$",
+          "title": "Hägele’s refined Bessis–Moussa–Villani lower bound at (6,4) in all finite dimensions",
+          "value": "This case tests whether averaging all length-ten products of two positive definite matrices dominates the trace of the exponential of the weighted sum of their Hermitian logarithms, uniformly in matrix size."
+        },
+        "zh": {
+          "statement": "对任意有限维数 $d$，设 $H,K$ 为复 Hermitian（厄米）$d×d$ 矩阵。令 $\\\\mathcal W_{6,4}$ 为含六个第一类字母和四个第二类字母的所有有序字的集合。将两类字母分别替换为 $e^H$ 和 $e^K$ 后按书写次序相乘。以下不等式是否对每一对这样的矩阵成立？\n\n$$\n\\operatorname{Tr}\\exp(6H+4K)\\le \\frac1{210}\\sum_{w\\in\\mathcal W_{6,4}}\\operatorname{Tr} w(e^H,e^K)\n$$",
+          "title": "Hägele 精化 Bessis–Moussa–Villani 下界的任意有限维 (6,4) 情形",
+          "value": "本题考察两个正定矩阵的全部十因子有序乘积的平均迹，是否在任意矩阵维数下均不小于这两个矩阵的 Hermitian 对数按给定次数加权求和后的指数矩阵的迹。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, Eq. (1) and (Lₙ,ₘ), p. 2, specialized to (n,m)=(6,4) in all finite dimensions. Theorem 1 (p. 2) gives the proved range. Lemma 2 (p. 3) gives the product-to-exponential implication. See also §7(iii), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele proposed the refinement recorded as Open Quantum Problems Problem 40 (communicated by R. F. Werner). His arXiv v1 proves the lower bound at (6,4) through dimension two. The fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c records both the stronger PSD product bound and the exponential bound in RefinedBMV67.",
+        "revision": "450ec49e818397213f30aafa7e2d765b16557c59",
+        "sha256": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9"
+      },
+      "state": "preparing",
+      "target_digest": "5bdd6e77b987e79519426564480fdae54b96fc76c55143731bb6cbcd1fc234dc"
+    }
+  }
 }
