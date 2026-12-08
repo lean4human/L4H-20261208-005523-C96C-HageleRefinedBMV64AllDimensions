@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 0 every ordinary matrix trace is an empty sum and both sides are zero. This also covers the convention that finite size starts at one, since adjoining the empty case adds an equality.",
+      "clause": "hermitian-inputs",
+      "conclusion": "The trace inequality applies to each such pair for the specified fixed counts, with no dimension restriction beyond finiteness.",
+      "definitions": "The two independent matrix arguments use the same finite index set and complex entries. H.IsHermitian and K.IsHermitian assert equality to their conjugate transposes.",
+      "dependencies": "The target uses Mathlib's matrix exponential, matrix trace and Hermitian predicate plus the explicit list recursion. Hägele's Lemma 2 combines Araki–Lieb–Thirring with Lie–Trotter to infer the exponential lower bound from the positive semidefinite product comparison. Fixed trureturing proofs are attributed separately.",
+      "hypotheses": "Both input matrices are Hermitian. No sign, commutativity, invertibility or positive-size assumption is imposed on H or K.",
+      "nonvacuity": "For d = 1 and H = K = 0, both traces after averaging equal 1. More generally any commuting Hermitian pair gives equality. The Lean hypotheses allow arbitrary noncommuting pairs as well.",
+      "quantifiers": "For each natural number d, H and K are arbitrary complex square matrices on Fin d with H.IsHermitian and K.IsHermitian. Enumerating any finite index set gives this presentation and preserves the trace and matrix exponential.",
+      "scope_and_credit": "Theorem 1 covers (6,4) only for d ≤ 2. Here the smaller count is 4 and the total length is 10. Section 7(iii) lists (3,3) and (4,3) for d ≥ 4 and (4,4), (5,3), (3,5) as the first uncovered sizes in dimension three. Credit for (6,4) comes from specialization of the general conjecture. OQP Problem 40 credits Daniel Hägele for the general refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 every ordinary matrix trace is an empty sum and both sides are zero. This also covers the convention that finite size starts at one, since adjoining the empty case adds an equality.",
+      "clause": "ordered-words",
+      "conclusion": "The list map takes one trace per ordered word and the denominator is the entire list size, namely the binomial coefficient choosing four positions out of ten.",
+      "definitions": "The recursion partitions words by their first letter, with the empty word at (0,0) and the unique residual word if either count is zero. The two first-letter classes are disjoint, so the enumeration contains every ordered word exactly once. The binomial count is 210. The true and false branches multiply exp H and exp K on the left of the recursively evaluated suffix, respectively. The empty product is the identity. The traces are ordinary matrix traces and the complex sum is divided by 210.",
+      "dependencies": "The target uses Mathlib's matrix exponential, matrix trace and Hermitian predicate plus the explicit list recursion. Hägele's Lemma 2 combines Araki–Lieb–Thirring with Lie–Trotter to infer the exponential lower bound from the positive semidefinite product comparison. Fixed trureturing proofs are attributed separately.",
+      "hypotheses": "The word definitions are valid for any matrix pair of the same size. The proposition specializes them to the exponentials of the two Hermitian inputs.",
+      "nonvacuity": "For d = 1 and H = K = 0, both traces after averaging equal 1. More generally any commuting Hermitian pair gives equality. The Lean hypotheses allow arbitrary noncommuting pairs as well.",
+      "quantifiers": "Each ordered word with six occurrences of the first letter and four of the second appears once, including words related by cyclic rotations when their letter sequences differ.",
+      "scope_and_credit": "Theorem 1 covers (6,4) only for d ≤ 2. Here the smaller count is 4 and the total length is 10. Section 7(iii) lists (3,3) and (4,3) for d ≥ 4 and (4,4), (5,3), (3,5) as the first uncovered sizes in dimension three. Credit for (6,4) comes from specialization of the general conjecture. OQP Problem 40 credits Daniel Hägele for the general refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 0 every ordinary matrix trace is an empty sum and both sides are zero. This also covers the convention that finite size starts at one, since adjoining the empty case adds an equality.",
+      "clause": "lower-inequality",
+      "conclusion": "The trace of exp(6H+4K) is bounded above by the mean trace of the 210 ordered words in exp H and exp K. The inequality is oriented from the exponential trace to the word average. The left trace is real because exp(6H+4K) is Hermitian. Conjugating a word trace gives the trace of its reversal because both letters are Hermitian. Reversal permutes the full list, so the complex average is real and the real-part comparison expresses the same bound.",
+      "definitions": "The real scalar actions give 6H and 4K, NormedSpace.exp is the matrix exponential, and meanTrace uses ordinary traces of the ordered products.",
+      "dependencies": "The target uses Mathlib's matrix exponential, matrix trace and Hermitian predicate plus the explicit list recursion. Hägele's Lemma 2 combines Araki–Lieb–Thirring with Lie–Trotter to infer the exponential lower bound from the positive semidefinite product comparison. Fixed trureturing proofs are attributed separately.",
+      "hypotheses": "The Hermitian inputs give Hermitian letters exp H and exp K. The weighted sum 6H+4K is Hermitian as well.",
+      "nonvacuity": "For d = 1 and H = K = 0, both traces after averaging equal 1. More generally any commuting Hermitian pair gives equality. The Lean hypotheses allow arbitrary noncommuting pairs as well.",
+      "quantifiers": "For each finite d and every pair satisfying the two Hermitian hypotheses, a single inequality compares the exponential trace with the full word average.",
+      "scope_and_credit": "Theorem 1 covers (6,4) only for d ≤ 2. Here the smaller count is 4 and the total length is 10. Section 7(iii) lists (3,3) and (4,3) for d ≥ 4 and (4,4), (5,3), (3,5) as the first uncovered sizes in dimension three. Credit for (6,4) comes from specialization of the general conjecture. OQP Problem 40 credits Daniel Hägele for the general refinement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "938c144ada7729cda5e1341a4d2406dba7aafad335bbbbd8831fddc83c01b8b4",
+  "repository": "lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions",
+  "reviewer_operation": "site-review-Ea9l2SKzr_MuFlt3O0nrpg8RF3eUHzqQmecpv1okFD8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three anchored clauses cover the full frozen mathematical question: the universally quantified common finite dimension and Hermitian pair, the entire ordered word family and its evaluation, and the normalized lower trace inequality. The zero-size convention gives equality and taking real parts preserves both real quantities. The frozen prose has one extra backslash before mathcal in the introductory word-set notation. The prose definition and the displayed equation determine the same set. The target corresponds to the left inequality of equation (1) at (6,4). Its source credit is the general conjecture stated in §1, with the limited proved range in Theorem 1 and scope confirmed by §7(iii).",
+  "source_digest": "eb2305a20a7c7e60961ddfd2ed565df23c80ded88104d7b4d4fa56bc9524a3f9",
+  "target_id": "proposition"
+}
